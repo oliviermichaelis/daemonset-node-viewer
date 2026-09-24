@@ -9,6 +9,10 @@ The tool is heavily inspired by [eks-node-viewer](https://github.com/awslabs/eks
 
 ### homebrew
 
+```
+brew install --cask oliviermichaelis/tap/daemonset-node-viewer
+```
+
 ## Usage
 
 ```

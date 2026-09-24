@@ -42,3 +42,26 @@ checksum:
 release:
   mode: append
   prerelease: auto # prevent overwriting the pre-release flag on the existing release
+
+homebrew_casks:
+  - name: daemonset-node-viewer
+    directory: Casks
+    homepage: https://github.com/oliviermichaelis/daemonset-node-viewer
+    description: TUI tool to visualize the proportion of Kubernetes node resources allocated by DaemonSet pods
+    #skip_upload: auto # pre-releases are not pushed to the tap
+    hooks:
+      post:
+        # This is super annoying, macos doesn't trust the binary
+        # https://goreleaser.com/customization/publish/homebrew_casks/#signing-and-notarizing
+        install: |
+          if OS.mac?
+            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/daemonset-node-viewer"]
+          end
+    repository:
+      owner: oliviermichaelis
+      name: homebrew-tap
+      token: "{{ .Env.TAP_GITHUB_TOKEN }}"
+      pull_request:
+        enabled: true
+        base:
+          branch: main
