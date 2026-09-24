@@ -41,3 +41,4 @@ checksum:
 
 release:
   mode: append
+  prerelease: auto # prevent overwriting the pre-release flag on the existing release
