@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"flag"
+	"fmt"
 	"log/slog"
 	"os"
 
@@ -10,6 +11,13 @@ import (
 	"k8s.io/apimachinery/pkg/labels"
 	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/tools/clientcmd"
+)
+
+// Populated at build time by goreleaser via -ldflags
+var (
+	version = "dev"
+	commit  = "none"
+	date    = "unknown"
 )
 
 const (
@@ -54,8 +62,14 @@ func main() {
 
 	kubeContext := flag.String("context", "", "The name of the kubeconfig context to use")
 	nodeSelectorFlag := flag.String("node-selector", "", "Optional node label selector used to filter nodes")
+	versionFlag := flag.Bool("version", false, "Print the version and exit")
 
 	flag.Parse()
+
+	if *versionFlag {
+		fmt.Printf("daemonset-node-viewer %s (commit %s, built %s)\n", version, commit, date)
+		return
+	}
 
 	// The flag values are only populated after flag.Parse(), so we dereference here
 	config := Config{
