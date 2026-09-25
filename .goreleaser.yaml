@@ -48,7 +48,7 @@ homebrew_casks:
     directory: Casks
     homepage: https://github.com/oliviermichaelis/daemonset-node-viewer
     description: TUI tool to visualize the proportion of Kubernetes node resources allocated by DaemonSet pods
-    #skip_upload: auto # pre-releases are not pushed to the tap
+    skip_upload: auto # pre-releases are not pushed to the tap
     hooks:
       post:
         # This is super annoying, macos doesn't trust the binary
