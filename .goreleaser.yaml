@@ -51,18 +51,14 @@ homebrew_casks:
     #skip_upload: auto # pre-releases are not pushed to the tap
     # This is super annoying, macos doesn't trust the binary
     # https://goreleaser.com/customization/publish/homebrew_casks/#signing-and-notarizing
-    # Homebrew 7 rejects `postflight do` in favor of declarative `postflight_steps`, which goreleaser's
-    # `hooks` can't emit yet (https://github.com/goreleaser/goreleaser/issues/6870), so it's written
-    # as a custom block. `{{staged_path}}` is a Homebrew token,
-    # and the step runs sandboxed, so the binary has to be declared writable for xattr to modify it.
-    custom_block: |
-      postflight_steps do
-        on_macos do
-          run "/usr/bin/xattr",
-              args:           ["-dr", "com.apple.quarantine", "{{ "{{staged_path}}" }}/daemonset-node-viewer"],
-              writable_paths: ["daemonset-node-viewer"]
-        end
-      end
+    # goreleaser emits the legacy `postflight do` that Homebrew 7 deprecated in favor of `postflight_steps`
+    # (https://github.com/goreleaser/goreleaser/issues/6870), so the tap's CI skips the related checks.
+    hooks:
+      post:
+        install: |
+          if OS.mac?
+            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/daemonset-node-viewer"]
+          end
     repository:
       owner: oliviermichaelis
       name: homebrew-tap
