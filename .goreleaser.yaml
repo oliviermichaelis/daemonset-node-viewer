@@ -59,7 +59,7 @@ homebrew_casks:
       postflight_steps do
         on_macos do
           run "/usr/bin/xattr",
-              args:           ["-dr", "com.apple.quarantine", "{{staged_path}}/daemonset-node-viewer"],
+              args:           ["-dr", "com.apple.quarantine", "{{ "{{staged_path}}" }}/daemonset-node-viewer"],
               writable_paths: ["daemonset-node-viewer"]
         end
       end
