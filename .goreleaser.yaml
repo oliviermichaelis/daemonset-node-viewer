@@ -47,16 +47,22 @@ homebrew_casks:
   - name: daemonset-node-viewer
     directory: Casks
     homepage: https://github.com/oliviermichaelis/daemonset-node-viewer
-    description: TUI tool to visualize the proportion of Kubernetes node resources allocated by DaemonSet pods
+    description: Visualize node resources allocated by Kubernetes DaemonSet pods # brew style limit: 80 chars
     skip_upload: auto # pre-releases are not pushed to the tap
-    hooks:
-      post:
-        # This is super annoying, macos doesn't trust the binary
-        # https://goreleaser.com/customization/publish/homebrew_casks/#signing-and-notarizing
-        install: |
-          if OS.mac?
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/daemonset-node-viewer"]
-          end
+    # This is super annoying, macos doesn't trust the binary
+    # https://goreleaser.com/customization/publish/homebrew_casks/#signing-and-notarizing
+    # Homebrew 7 rejects `postflight do` in favor of declarative `postflight_steps`, which goreleaser's
+    # `hooks` can't emit yet (https://github.com/goreleaser/goreleaser/issues/6870), so it's written
+    # as a custom block. `{{staged_path}}` is a Homebrew token,
+    # and the step runs sandboxed, so the binary has to be declared writable for xattr to modify it.
+    custom_block: |
+      postflight_steps do
+        on_macos do
+          run "/usr/bin/xattr",
+              args:           ["-dr", "com.apple.quarantine", "{{staged_path}}/daemonset-node-viewer"],
+              writable_paths: ["daemonset-node-viewer"]
+        end
+      end
     repository:
       owner: oliviermichaelis
       name: homebrew-tap
