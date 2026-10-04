@@ -48,7 +48,7 @@ homebrew_casks:
     directory: Casks
     homepage: https://github.com/oliviermichaelis/daemonset-node-viewer
     description: Visualize node resources allocated by Kubernetes DaemonSet pods # brew style limit: 80 chars
-    #skip_upload: auto # pre-releases are not pushed to the tap
+    skip_upload: auto # pre-releases are not pushed to the tap
     # This is super annoying, macos doesn't trust the binary
     # https://goreleaser.com/customization/publish/homebrew_casks/#signing-and-notarizing
     # goreleaser emits the legacy `postflight do` that Homebrew 7 deprecated in favor of `postflight_steps`
