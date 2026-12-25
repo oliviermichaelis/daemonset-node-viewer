@@ -51,13 +51,11 @@ homebrew_casks:
     skip_upload: auto # pre-releases are not pushed to the tap
     # This is super annoying, macos doesn't trust the binary
     # https://goreleaser.com/customization/publish/homebrew_casks/#signing-and-notarizing
-    # goreleaser emits the legacy `postflight do` that Homebrew 7 deprecated in favor of `postflight_steps`
-    # (https://github.com/goreleaser/goreleaser/issues/6870), so the tap's CI skips the related checks.
     hooks:
       post:
-        install: |
-          if OS.mac?
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/daemonset-node-viewer"]
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/daemonset-node-viewer"]
           end
     repository:
       owner: oliviermichaelis
